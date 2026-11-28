@@ -181,6 +181,29 @@ class GameScene: SKScene {
         puck.physicsBody?.velocity = CGVector(dx: .random(in: -150...150), dy: direction * 300) // Sets the puck to move in a certain direction.
     }
     
+    /// Creates a glowing neon line between two points.
+    /// - Parameters:
+    ///   - start: Start point of the path.
+    ///   - end: End point of the path.
+    ///   - color: Colour of the line.
+    /// - Returns: A node of the path provided.
+    func neonLine(from start: CGPoint, to end: CGPoint, color: SKColor) -> SKShapeNode {
+        let path = CGMutablePath() // Initialises a mutable path (a series of lines or curves).
+        path.move(to: start) // Sets the starting point for the path.
+        path.addLine(to: end) // Draws a line between the start and the end.
+        
+        /// Creates the shape and styles of the line node.
+        let line = SKShapeNode(path: path)
+        line.strokeColor = color
+        line.lineWidth = 3
+        line.lineCap = .round
+        line.glowWidth = 6
+        
+        world.addChild(line)
+        
+        return line
+    }
+    
     override func update(_ currentTime: TimeInterval) {
         if let playerTarget {
             drive(
