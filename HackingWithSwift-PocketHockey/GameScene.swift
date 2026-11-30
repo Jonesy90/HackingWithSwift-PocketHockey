@@ -52,6 +52,7 @@ extension CGVector {
 class GameScene: SKScene {
     let neonMagenta = SKColor(red: 1, green: 0.2, blue: 0.9, alpha: 1)
     let neonCyan = SKColor(red: 0.2, green: 0.9, blue: 1, alpha: 1)
+    let neonOrange = SKColor(red: 1, green: 0.6, blue: 0.1, alpha: 1)
     
     let paddleRadius = 32.0
     let puckRadius = 16.0
