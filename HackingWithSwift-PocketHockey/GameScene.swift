@@ -66,6 +66,12 @@ class GameScene: SKScene {
     let playerSpeed = 2_500.0
     let maxPuckSpeed = 1_500.0
     
+    var playerLabel: SKLabelNode!
+    var aiLabel: SKLabelNode!
+    
+    var playerScore = 0
+    var aiScore = 0
+    
     var playerTarget: CGPoint?
     
     
@@ -258,6 +264,50 @@ class GameScene: SKScene {
             addWall(from: CGPoint(x: rinkFrame.minX, y: goalY), to: CGPoint(x: goalLeftX, y: goalY))
             addWall(from: CGPoint(x: goalRightX, y: goalY), to: CGPoint(x: rinkFrame.maxX, y: goalY))
         }
+        
+        let sensorSize = CGSize(width: goalMouthWidth, height: 300)
+        let sensorOffset = sensorSize.height / 2 + puckRadius
+        
+        for (goalY, color) in [(rinkFrame.minY, neonMagenta), (rinkFrame.maxY, neonOrange)] {
+            let line = neonLine(
+                from: CGPoint(x: goalLeftX, y: goalY),
+                to: CGPoint(x: goalRightX, y: goalY),
+                color: color
+            )
+            line.alpha = 0.5
+            
+            let sensorY = if goalY < rinkFrame.minY {
+                goalY - sensorOffset
+            } else {
+                goalY + sensorOffset
+            }
+            
+            let sensor = SKNode()
+            sensor.position = CGPoint(x: rinkFrame.minX, y: sensorY)
+            
+            let body = SKPhysicsBody(rectangleOf: sensorSize)
+            body.isDynamic = false
+            body.categoryBitMask = PhysicsCategory.goal
+            sensor.physicsBody = body
+            
+            world.addChild(sensor)
+        }
+        
+        let circle = SKShapeNode(circleOfRadius: 64)
+        circle.position = CGPoint(x: rinkFrame.midX, y: rinkFrame.midY)
+        circle.strokeColor = neonCyan
+        circle.lineWidth = 2
+        circle.glowWidth = 3
+        circle.alpha = 0.2
+        world.addChild(circle)
+        
+        let centerLine = neonLine(
+            from: CGPoint(x: rinkFrame.minX, y: rinkFrame.midY),
+            to: CGPoint(x: rinkFrame.maxX, y: rinkFrame.midY),
+            color: neonCyan
+        )
+        centerLine.alpha = 0.25
+        
     }
     
     override func update(_ currentTime: TimeInterval) {
