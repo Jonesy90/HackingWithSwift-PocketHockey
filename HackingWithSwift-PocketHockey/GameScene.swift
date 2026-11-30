@@ -204,6 +204,40 @@ class GameScene: SKScene {
         return line
     }
     
+    /// Creates a wall and gives it physical boundries so that other nodes (e.g., puck or paddle) can collide with it.
+    /// - Parameters:
+    ///   - start: Starting CGPoint.
+    ///   - end: Ending CGPoint.
+    func addWall(from start: CGPoint, to end: CGPoint) {
+        let wall = neonLine(from: start, to: end, color: neonCyan) // Creates the cyan neon coloured wall/line.
+        
+        // Wall Properties and Positioning
+        let thickness = 40.0
+        let midpoint = CGPoint(x: (start.x + end.x) / 2, y: (start.y + end.y) / 2) // Calculates the midpoint of the wall.
+        let bodySize: CGSize
+        let bodyCenter: CGPoint
+        
+        /// Checks if the wall is horizontal or vertical.
+        if start.y == end.y {
+            /// Horizontal Orientation
+            let outward = start.y > rinkFrame.minY ? 1.0 : -1.0
+            bodySize = CGSize(width: end.x - start.x, height: thickness)
+            bodyCenter = CGPoint(x: midpoint.x, y: midpoint.y + outward * thickness / 2)
+        } else {
+            /// Vertical Orientation
+            let outward = start.x > rinkFrame.midX ? 1.0 : -1.0
+            bodySize = CGSize(width: thickness, height: end.y - start.y)
+            bodyCenter = CGPoint(x: midpoint.x + outward * thickness / 2, y: midpoint.y)
+        }
+        
+        // Physics Body Rules
+        let body = SKPhysicsBody(rectangleOf: bodySize, center: bodyCenter)
+        body.isDynamic = false
+        body.friction = 0
+        body.categoryBitMask = PhysicsCategory.wall
+        body.node?.physicsBody = body
+    }
+    
     override func update(_ currentTime: TimeInterval) {
         if let playerTarget {
             drive(
