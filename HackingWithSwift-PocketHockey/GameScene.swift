@@ -236,6 +236,26 @@ class GameScene: SKScene {
         body.friction = 0
         body.categoryBitMask = PhysicsCategory.wall
         body.node?.physicsBody = body
+        wall.physicsBody = body
+        
+    }
+    
+    /// Creates the walls for the rink
+    func makeRink() {
+        /// Creates the side walls.
+        addWall(from: CGPoint(x: rinkFrame.minX, y: rinkFrame.minY), to: CGPoint(x: rinkFrame.minX, y: rinkFrame.maxY)) //Left side
+        addWall(from: CGPoint(x: rinkFrame.maxX, y: rinkFrame.minY), to: CGPoint(x: rinkFrame.maxX, y: rinkFrame.maxY)) //Right side
+        
+        /// Goal mouth calculations
+        let goalMouthWidth = rinkFrame.width * 0.4
+        let goalLeftX = rinkFrame.midX - goalMouthWidth / 2 // Left side
+        let goalRightX = rinkFrame.midX + goalMouthWidth / 2 // Right side
+        
+        /// Top and bottom walls.
+        for goalY in [rinkFrame.minY, rinkFrame.maxY] {
+            addWall(from: CGPoint(x: rinkFrame.minX, y: goalY), to: CGPoint(x: goalLeftX, y: goalY))
+            addWall(from: CGPoint(x: goalRightX, y: goalY), to: CGPoint(x: rinkFrame.maxX, y: goalY))
+        }
     }
     
     override func update(_ currentTime: TimeInterval) {
