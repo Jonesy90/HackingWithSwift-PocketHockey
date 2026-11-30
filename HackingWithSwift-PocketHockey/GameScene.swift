@@ -78,6 +78,7 @@ class GameScene: SKScene {
         /// Adds the world node to the scene.
         /// In this case, the world node contains the 'paddle' and 'paddleHandle' nodes.
         addChild(world)
+        makeRink()
         player = makePaddle(color: neonMagenta, y: rinkFrame.minY + 120) // Creates a paddle node as assigns it to the player variable.
         puck = makePuck() // Creates the puck node.
         
